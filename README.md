@@ -10,7 +10,8 @@
 > See [verified setup, evidence and limitations](docs/verification/2026-10-04/README.md) before following older examples.
 > No new SDK was published by this documentation update.
 
-[![codecov](https://codecov.io/github/mapvina/mapvina-native/branch/main/graph/badge.svg?token=8ZQRRY56ZA)](https://codecov.io/github/mapvina/mapvina-native) [![](https://img.shields.io/badge/Slack-%23mapvina--native-2EB67D?logo=slack)](https://slack.openstreetmap.us/)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.mapvina/android-sdk?label=android-sdk)](https://central.sonatype.com/artifact/io.github.mapvina/android-sdk)
+[![License](https://img.shields.io/badge/License-BSD_2--Clause-blue.svg?style=flat)](LICENSE.md)
 
 MapVina Native is a free and open-source library for publishing maps in your apps and desktop applications on various platforms. Fast displaying of maps is possible thanks to GPU-accelerated vector tile rendering.
 
@@ -45,7 +46,7 @@ Add a `MapView` to your layout XML file:
 ```
 
 > [!TIP]
-> There are external projects such as [Ramani Maps](https://github.com/ramani-maps/ramani-maps) and [MapVina Compose Playground](https://github.com/Rallista/mapvina-compose-playground) available to integrate MapVina Native Android with Compose-based projects.
+> For Jetpack Compose-based projects, check out [MapVina Compose](https://github.com/mapvina/mapvina-compose), which wraps MapVina Native with a declarative Compose Multiplatform API.
 
 Next, initialize the map in an activity:
 
@@ -123,11 +124,14 @@ class MainActivity : AppCompatActivity() {
 ```
 </details>
 
-For more information, refer to the [Android API Documentation](https://mapvina.io/github/mapvina-native/android/api/) or the [Android Examples Documentation](https://mapvina.io/github/mapvina-native/android/examples/getting-started/).
+For detailed integration guides, see the [Android SDK documentation](https://github.com/mapvina/mapvina-document-android) (Vietnamese).
 
 ## iOS
 
-You can find MapVina Native iOS on [Cocoapods](https://cocoapods.org/) and on the [Swift Package Index](https://swiftpackageindex.io/github/mapvina/mapvina-gl-native-distribution). You can also add MapVina Native iOS [as a dependency to Xcode directly](https://mapvina.io/github/mapvina-native/ios/latest/documentation/mapvina-native-for-ios/gettingstarted/#Add-MapVina-Native-as-a-dependency).
+MapVina Native iOS is distributed via the [Swift Package Manager](https://www.swift.org/documentation/package-manager/) using the [`mapvina-gl-native-distribution`](https://github.com/mapvina/mapvina-gl-native-distribution) repository. Add that repository as a package dependency in Xcode to get started.
+
+> [!NOTE]
+> As noted in the verification banner above, the iOS SDK is public at `1.0.0` and rebranding is still in progress — the API still uses `MLN`-prefixed class names.
 
 MapVina Native iOS uses UIKit. To integrate it with an UIKit project, you can use
 
@@ -166,15 +170,15 @@ struct SimpleMap: UIViewRepresentable {
 > [!TIP]
 > You can also use [MapVinaSwiftUI](https://github.com/mapvina/swiftui-dsl), a wrapper around MapVina Native iOS that offers a declarative API like SwiftUI.
 
-The [iOS Documentation](https://mapvina.io/github/mapvina-native/ios/latest/documentation/mapvina/) contains many examples and the entire API of the library.
+For detailed integration guides, see the [iOS SDK documentation](https://github.com/mapvina/mapvina-document-ios) (Vietnamese).
 
 ## Node.js
 
-There is an [npm package](https://www.npmjs.com/package/@mapvina/mapvina-gl-native) for using MapVina Native in a Node.js project. The source code of this project [can be found in this repository](https://github.com/mapvina/mapvina-native/tree/main/platform/node).
+The source code for using MapVina Native in a Node.js project [can be found in this repository](https://github.com/mapvina/mapvina-native/tree/main/platform/node).
 
 ## Qt
 
-Please check out the [`mapvina/mapvina-native-qt` repository](https://github.com/mapvina/mapvina-native-qt) to learn how to intergrate MapVina Native with a Qt project.
+Please check out the [`mapvina/mapvina-native-qt` repository](https://github.com/mapvina/mapvina-native-qt) to learn how to integrate MapVina Native with a Qt project.
 
 ## Compose Multiplatform
 
@@ -200,8 +204,6 @@ git clone --recurse-submodules git@github.com:<YOUR NAME>/mapvina-native.git
 git remote add origin https://github.com/mapvina/mapvina-native.git
 ```
 
-The go-to reference is the [MapVina Native Developer Documentation](https://mapvina.io/github/mapvina-native/docs/book/).
-
 > [!TIP]
 > Check out issues labelled as a [good first issue](https://github.com/mapvina/mapvina-native/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
@@ -209,13 +211,10 @@ The go-to reference is the [MapVina Native Developer Documentation](https://mapv
 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - [GitHub Wiki](https://github.com/mapvina/mapvina-native/wiki): low-friction way to share information with the community
-- [Core C++ API Documentation](https://mapvina.io/github/mapvina-native/cpp/api/) (unstable)
 
 ### Android
 
-Open `platform/android` with Android Studio.
-
-More information: [MapVina Android Developer Guide](https://mapvina.io/github/mapvina-native/docs/book/platforms/android/index.html).
+Open `platform/android` with Android Studio. See [`platform/android`](platform/android) for more information.
 
 ### iOS
 
@@ -226,51 +225,17 @@ bazel run //platform/ios:xcodeproj --@rules_xcodeproj//xcodeproj:extra_common_fl
 xed platform/ios/MapVina.xcodeproj
 ```
 
-To generate and open the Xcode project.
-
-More information: [MapVina iOS Developer Guide](https://mapvina.io/github/mapvina-native/docs/book/platforms/ios/index.html).
+To generate and open the Xcode project. See [`platform/ios`](platform/ios) for more information.
 
 ## Other Platforms
 
 See [`/platform`](/platform) and navigate to the platform you are interested in for more information.
 
-## Getting Involved
+## Getting Help
 
-Join the `#mapvina-native` Slack channel at OSMUS. Get an invite at https://slack.openstreetmap.us/
-
-### Become a Sponsor 💰
-
-We thank everyone who supported us financially in the past and special thanks to the people and organizations who support us with recurring donations!
-
-Read more about the MapVina Sponsorship Program at [https://mapvina.com/sponsors/](https://mapvina.com/sponsors/).
-
-Gold:
-
-<a href="https://www.microsoft.com/"><img src="https://mapvina.com/img/msft-logo.svg" alt="Logo Microsoft" width="25%"/></a>
-
-<a href="https://aws.amazon.com/location"><img src="https://mapvina.com/img/aws-logo.svg" alt="Logo AWS" width="25%"/></a>
-
-Silver:
-
-<a href="https://www.mierune.co.jp/?lang=en"><img src="https://mapvina.com/img/mierune-logo.svg" alt="Logo MIERUNE" width="25%"/></a>
-
-<a href="https://komoot.com/"><img src="https://mapvina.com/img/komoot-logo.svg" alt="Logo komoot" width="25%"/></a>
-
-<a href="https://www.jawg.io/"><img src="https://mapvina.com/img/jawgmaps-logo.svg" alt="Logo JawgMaps" width="25%"/></a>
-
-<a href="https://www.radar.com/"><img src="https://mapvina.com/img/radar-logo.svg" alt="Logo Radar" width="25%"/></a>
-
-<a href="https://www.mapme.com/"><img src="https://mapvina.com/img/mapme-logo.svg" alt="Logo mapme" width="25%"/></a>
-
-<a href="https://www.maptiler.com/"><img src="https://mapvina.com/img/maptiler-logo.svg" alt="Logo maptiler" width="25%"/></a>
-
-<a href="https://www.caltopo.com/"><img src="https://mapvina.com/img/caltopo-logo.svg" alt="Logo CalTopo" width="25%"/></a>
-
-<a href="https://www.caltopo.com/"><img src="https://mapvina.com/img/smartmaps-logo.svg" alt="Logo SmartMaps" width="25%"/></a>
-
-Backers and Supporters:
-
-[![](https://opencollective.io/github/mapvina/backers.svg?avatarHeight=50&width=600)](https://opencollective.io/github/mapvina)
+- **Have a bug to report?** [Open an issue](https://github.com/mapvina/mapvina-native/issues). If possible, include the SDK version, a full log, and a project that shows the issue.
+- **Have a feature request?** [Open an issue](https://github.com/mapvina/mapvina-native/issues/new). Tell us what the feature should do and why you want the feature.
+- **Integration guides & API services documentation**: [docs.mapvina.com](https://docs.mapvina.com) · [mapvina.com](https://mapvina.com)
 
 ## License
 
